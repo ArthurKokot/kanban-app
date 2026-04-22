@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- HEADER -->
+      <header class="header">
+        <h1>Kanban Board</h1>
+
+        <div class="add-task">
+          <input data-add-input type="text" placeholder="New task..." />
+          <button data-add-button>Add</button>
+        </div>
+      </header>
+
+      <!-- BOARD -->
+      <div data-board class="board">
+        <div class="column">
+          <h2>To Do</h2>
+          <div data-todo-tasks class="tasks"></div>
+        </div>
+
+        <div class="column">
+          <h2>In Progress</h2>
+          <div data-inProgress-tasks class="tasks"></div>
+        </div>
+
+        <div class="column">
+          <h2>Done</h2>
+          <div data-done-tasks class="tasks"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal hidden" data-modal>
+      <div class="modal-overlay" data-close-modal></div>
+
+      <div class="modal-content">
+        <p class="modal-label">Task name</p>
+        <input data-modal-title placeholder="Task name" type="text" />
+
+        <p class="modal-label">Description</p>
+        <textarea
+          data-modal-description
+          placeholder="Task description..."
+        ></textarea>
+
+        <div class="modal-actions">
+          <button data-close-modal-btn class="btn close">Close</button>
+          <div class="div">
+            <button data-delete-modal-btn class="btn delete">Delete</button>
+            <button data-save-modal-btn class="btn primary">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
